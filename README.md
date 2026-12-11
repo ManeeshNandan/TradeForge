@@ -2,7 +2,7 @@
 
 **Research. Analyse. Simulate.**
 
-Browser-based open-source trading workstation — v0.7 development preview.
+Browser-based open-source trading workstation — v0.8 development preview.
 
 [Open dashboard](https://maneeshnandan.github.io/TradeForge/) (requires Pages deployment).
 
@@ -26,13 +26,15 @@ Browser-based open-source trading workstation — v0.7 development preview.
 - Fee-aware long-only risk sizing, reward/risk estimates, daily realized loss threshold monitoring, protected/unprotected exposure, UTC performance calendar and sell-fill streak analytics.
 - Separate local demo/live trading journals with mood, tags, reflections, fill references, search and JSON risk report export.
 
+- European Black-Scholes pricing, five Greeks, implied volatility solver, multi-leg expiry payoff analysis, seven strategy presets and fixed-assumption scenario valuation.
+
 ## Run
 Enable Pages from main /(root), or run `python3 -m http.server 8080` locally.
 
 CSV header: `timestamp,open,high,low,close,volume`. Use increasing unique Unix milliseconds. CSV is chart-only.
 
 ## Limitations
-No real orders. Demo data is synthetic. Live access depends on provider terms, region and browser networking. Watchlist shortcuts select markets; scanner quotes are REST snapshots, not simultaneous WebSocket streams. Chart zoom changes visible candle count. Inactive positions use last observed marks. Paper fills include configurable fees but no spread or slippage. Pending orders do not reserve funds and may be rejected at trigger time. Only observed quotes for the selected market are processed while the page is open. Old v0.5 accounts are retained under their original browser storage key but not migrated to the new account schema. Alerts are in-app only, evaluated on snapshots while the page is open; no background notifications. Partial market responses are explicitly counted. Synthetic scanner snapshots are separate from demo chart data. Browser and live-feed execution tests pending. Strategy previews count condition matches; backtests simulate trades separately. Backtests use the available chart history, one long position, conservative stop-first intrabar assumptions, final liquidation and close-based drawdown. Sharpe assumes regular 365-day market intervals and zero risk-free rate. No liquidity or partial fills are modeled. Synthetic data is not evidence of profitability. Risk thresholds are informational only and do not block orders. Daily P/L and streaks use sell fills rather than round-trip trades; exposure uses last observed marks and protective exits are not guaranteed. Full GPL-3.0-or-later license documentation pending.
+No real orders. Demo data is synthetic. Live access depends on provider terms, region and browser networking. Watchlist shortcuts select markets; scanner quotes are REST snapshots, not simultaneous WebSocket streams. Chart zoom changes visible candle count. Inactive positions use last observed marks. Paper fills include configurable fees but no spread or slippage. Pending orders do not reserve funds and may be rejected at trigger time. Only observed quotes for the selected market are processed while the page is open. Old v0.5 accounts are retained under their original browser storage key but not migrated to the new account schema. Alerts are in-app only, evaluated on snapshots while the page is open; no background notifications. Partial market responses are explicitly counted. Synthetic scanner snapshots are separate from demo chart data. Browser and live-feed execution tests pending. Strategy previews count condition matches; backtests simulate trades separately. Backtests use the available chart history, one long position, conservative stop-first intrabar assumptions, final liquidation and close-based drawdown. Sharpe assumes regular 365-day market intervals and zero risk-free rate. No liquidity or partial fills are modeled. Synthetic data is not evidence of profitability. Risk thresholds are informational only and do not block orders. Daily P/L and streaks use sell fills rather than round-trip trades; exposure uses last observed marks and protective exits are not guaranteed. Options inputs and premiums are theoretical or user-provided, not live options quotes. Common expiry, no dividends, margin, assignment, liquidity or exercise costs modeled. Full GPL-3.0-or-later license documentation pending.
 
 ## Roadmap
-Options laboratory, market replay and private broker adapters.
+Market replay, explainable analytics and private broker adapters.
