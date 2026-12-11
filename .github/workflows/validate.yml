@@ -43,7 +43,7 @@ jobs:
           path: screenshots/
           if-no-files-found: warn
   deployed-site:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-24.04
     steps:
       - name: Verify public site and assets
@@ -51,6 +51,6 @@ jobs:
           base=https://maneeshnandan.github.io/TradeForge
           curl --retry 3 --fail --silent --show-error "$base/" -o /tmp/tradeforge.html
           grep -q 'TradeForge' /tmp/tradeforge.html
-          for asset in app.js style.css strategy.mjs scanner.mjs options.mjs risk.mjs replay.mjs; do
+          for asset in app.js style.css strategy.mjs scanner.mjs options.mjs risk.mjs replay.mjs paper-core.mjs strategy-core.mjs scanner-core.mjs risk-core.mjs options-core.mjs replay-core.mjs backtest-core.mjs; do
             curl --retry 3 --fail --silent --show-error "$base/$asset" -o /dev/null
           done
