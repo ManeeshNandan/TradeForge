@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {backtest} from './backtest-core.mjs';
+const strat={name:'Test',entryMode:'all',exitMode:'all',entry:[{left:'close',op:'gt',right:0}],exit:[{left:'close',op:'lt',right:0}]};
+const bar=(i,o,h,l,c)=>({t:1700000000000+i*3600000,o,h,l,c,v:100});
+const config={capital:10000,allocation:100,fee:0,slippage:0,stop:0,take:0};
+test('next-open entry and final liquidation',()=>{const r=backtest(strat,[bar(0,100,100,100,100),bar(1,110,120,110,120)],config);assert.equal(r.trades[0].entryPrice,110);assert.equal(r.trades[0].reason,'End of data');assert.ok(Math.abs(r.final-10000*120/110)<1e-8)});
+test('stop wins ambiguous candle',()=>{const r=backtest(strat,[bar(0,100,100,100,100),bar(1,100,110,90,100)],{...config,stop:5,take:5});assert.equal(r.trades[0].reason,'Stop loss');assert.equal(r.final,9500)});
+test('fees reduce flat-price account',()=>{const r=backtest(strat,[bar(0,100,100,100,100),bar(1,100,100,100,100)],{...config,fee:1});assert.ok(Math.abs(r.final-10000*.99/1.01)<1e-8);assert.ok(r.fees>0)});
+test('reject invalid candles and settings',()=>{const b=[bar(0,100,100,100,100),bar(1,100,100,100,100)];assert.throws(()=>backtest(strat,b,{...config,allocation:101}));assert.throws(()=>backtest(strat,[b[0],b[0]],config))});
+test('gap stop fills at open',()=>{const r=backtest(strat,[bar(0,100,100,100,100),bar(1,100,101,99,100),bar(2,90,91,89,90)],{...config,stop:5});assert.equal(r.trades[0].exitPrice,90);assert.equal(r.trades[0].reason,'Stop gap')});
