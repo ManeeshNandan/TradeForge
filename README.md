@@ -6,7 +6,7 @@ A dependency-free browser workstation for market research, virtual trading, stra
 
 [Open application](https://maneeshnandan.github.io/TradeForge/) · [Validation runs](https://github.com/ManeeshNandan/TradeForge/actions)
 
-> Current build: **v1.0.0 RC5**. No real orders, no API credentials required for demo mode.
+> Current build: **v1.0.0**. No real orders, no API credentials required for demo mode.
 
 ## Workspace
 
@@ -69,10 +69,10 @@ For deployment verification, the Validate workflow runs on main pushes or manual
 
 ## Licensing
 
-The existing [MIT licence](LICENSE) is preserved. GPL-3.0-or-later-marked modules retain their notices and the [full GPL text](LICENSE-GPL-3.0.txt). Combined distributions must respect applicable GPL obligations. Maintainer confirmation of repository-wide licensing is required before stable publication.
+TradeForge as a combined project is distributed under [GNU GPL v3 or later](LICENSE), SPDX identifier GPL-3.0-or-later. The original [MIT copyright and permission notice](LICENSES/MIT.txt) is retained; previously granted MIT rights are not revoked. Third-party components retain their applicable licences.
 
 ## Release gates
 
 See the [release qualification record](docs/RELEASE.md) for exact-commit evidence, proposed release notes and remaining checks.
 
-Exact-commit CI, deployment verification, licensing consistency and maintainer acceptance remain prerequisites to the stable tag.
+The maintainer has approved GPL-3.0-or-later and stable publication. The v1.0.0 release job is gated on the exact build's tests and deployed asset checks; a version label alone does not establish release publication. Optional live exchange connectivity and Safari remain outside the verified demo scope.
