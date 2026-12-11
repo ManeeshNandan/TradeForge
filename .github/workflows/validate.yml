@@ -17,4 +17,5 @@ jobs:
       - run: node --check scanner.mjs
       - run: node --check strategy.mjs
       - run: node --check backtest-core.mjs
-      - run: node --test scanner.test.mjs strategy.test.mjs backtest.test.mjs
+      - run: node --check paper-core.mjs
+      - run: node --test scanner.test.mjs strategy.test.mjs backtest.test.mjs paper.test.mjs
