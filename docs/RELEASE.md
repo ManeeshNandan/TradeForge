@@ -10,7 +10,9 @@ Commit: 0f4ecaad5e9a1a3f5c1326530ce2043473bc4c15
 
 ## Release procedure
 
-1. Confirm repository-wide licence intent. Preserve existing MIT notices and comply with GPL-marked modules.
+Maintainer approved GPL-3.0-or-later and stable publication on December 11, 2026. The documentation baseline commit fc0163b1fa0d1aedbb8ac3b40bbc7350148832a7 passed all three jobs ([run 70](https://github.com/ManeeshNandan/TradeForge/actions/runs/48766943828)).
+
+1. Completed: primary GPL-3.0-or-later licence, original MIT notice preserved.
 2. Review the exact candidate commit and require successful unit, browser and deployment jobs.
 3. Manually verify live feed access from the intended user region, including disconnect behavior. Verify mobile Safari if claiming support.
 4. Check the deployed version matches the candidate; HTTP asset checks alone do not prove exact deployment revision.
@@ -22,4 +24,4 @@ TradeForge 1.0 introduces browser-based market charts, scanner, virtual accounts
 
 ## Remaining limitations
 
-Live exchange availability, exact deployed revision, licensing decision and maintainer acceptance remain unverified. Screenshot archives are temporary; repository-embedded screenshots are not yet present.
+Live exchange availability and Safari compatibility remain unverified. Stable publication is scoped to the browser simulation workstation, with optional exchange access. Exact deployment comparison is required in the release job. Screenshot archives are temporary; repository-embedded screenshots are not yet present.
