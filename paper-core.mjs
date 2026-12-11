@@ -14,7 +14,7 @@ export function fill(a,o,p,t){
 }
 export function submit(a,{symbol,side,type,qty,target,fee},price,time){
  if(!/^[A-Z0-9]{2,20}$/.test(symbol)||!['BUY','SELL'].includes(side)||!['market','limit','stop'].includes(type)||!positive(qty)||!Number.isFinite(fee)||fee<0||fee>10||(type!=='market'&&!positive(target)))throw Error('Invalid order');
- if(a.orders.length>=100)throw Error('Pending order limit reached');
+ if(type!=='market'&&a.orders.length>=100)throw Error('Pending order limit reached');
  const o={id:a.nextId,symbol,side,type,qty,target:type==='market'?null:target,fee,created:time};
  if(type==='market')fill(a,o,price,time);else a.orders.push(o);a.nextId++;return o;
 }
