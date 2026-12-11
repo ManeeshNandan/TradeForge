@@ -14,3 +14,5 @@
 #opt-chart{height:300px}#opt-legs .rule-row{align-items:end}#opt-legs label{min-width:110px}#opt-legs input{width:135px}
 
 #rp-chart{height:300px}#rp-progress-bar{width:100%;accent-color:var(--accent)}#rp-history{max-height:230px;overflow:auto}
+
+.workspace-nav{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;max-width:1400px;margin:auto;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line)}.workspace-nav a{flex:none;color:var(--text);text-decoration:none;padding:8px 12px;border:1px solid var(--line);border-radius:8px}.workspace-nav a:hover,.workspace-nav a:focus-visible{color:var(--accent);outline:2px solid var(--accent)}section[id]{scroll-margin-top:75px}.skip-link{position:absolute;left:10px;top:-100px;background:var(--panel);color:var(--text);padding:10px;z-index:20}.skip-link:focus{top:10px}input,select,textarea{min-width:0}canvas{max-width:100%}@media(max-width:480px){section{padding:12px}.workspace-nav{padding:8px 12px}.scan-controls>*{max-width:100%}.calendar-day{padding:3px}.calendar-day small{font-size:10px}}
