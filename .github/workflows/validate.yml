@@ -57,3 +57,68 @@ jobs:
             test -s /tmp/tradeforge-asset
             if grep -qiE '^\s*<!doctype html|^\s*<html' /tmp/tradeforge-asset; then echo "Unexpected HTML for $asset"; exit 1; fi
           done
+
+  release-v1:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [test, browser, deployed-site]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    concurrency:
+      group: tradeforge-v1-release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Check release eligibility
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          echo "publish=false" >> "$GITHUB_OUTPUT"
+          grep -Fq '<meta name="version" content="1.0.0">' index.html || exit 0
+          grep -Fq 'GNU GENERAL PUBLIC LICENSE' LICENSE
+          grep -Fq 'MIT License' LICENSES/MIT.txt
+          if [ -n "$(git ls-remote origin refs/tags/v1.0.0)" ]; then
+            echo 'Tag already exists; refusing to overwrite it.'
+            exit 0
+          fi
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          echo "publish=true" >> "$GITHUB_OUTPUT"
+      - name: Compare deployed application bytes to tested commit
+        if: steps.gate.outputs.publish == 'true'
+        run: |
+          set -euo pipefail
+          base=https://maneeshnandan.github.io/TradeForge
+          files='index.html app.js style.css strategy.mjs scanner.mjs options.mjs risk.mjs replay.mjs paper-core.mjs strategy-core.mjs scanner-core.mjs risk-core.mjs options-core.mjs replay-core.mjs backtest-core.mjs'
+          for attempt in {1..18}; do
+            ok=true
+            for asset in $files; do
+              if ! curl --max-time 15 --fail --silent --show-error "$base/$asset?rev=$GITHUB_SHA&attempt=$attempt" -o /tmp/deployed-asset || ! cmp -s "$asset" /tmp/deployed-asset; then
+                ok=false
+                break
+              fi
+            done
+            if [ "$ok" = true ]; then exit 0; fi
+            sleep 10
+          done
+          echo 'Deployed files do not match the candidate; release blocked.'
+          exit 1
+      - uses: actions/download-artifact@v4
+        if: steps.gate.outputs.publish == 'true'
+        with:
+          name: tradeforge-browser-screenshots
+          path: release-screenshots
+      - name: Publish immutable release tag and screenshots
+        if: steps.gate.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          test -z "$(git ls-remote origin refs/tags/v1.0.0)"
+          test "$(find release-screenshots -type f -name '*.png' | wc -l)" -eq 8
+          (cd release-screenshots && zip -q -r ../tradeforge-v1.0.0-screenshots.zip .)
+          gh release create v1.0.0 tradeforge-v1.0.0-screenshots.zip --target "$GITHUB_SHA" --title "TradeForge v1.0.0 — Open-Source Trading Workstation" --notes "Initial stable browser simulation release. Includes charts, scanner, paper accounts, strategies, backtests, risk analytics, journal, options pricing and replay. GPL-3.0-or-later; original MIT notice preserved. Unit and Chromium desktop/mobile tests and deployed application byte comparison passed for this commit. Optional live market connectivity and Safari are not qualified. Educational simulation only; no real orders."
