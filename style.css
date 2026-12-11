@@ -12,3 +12,5 @@
 .risk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:14px 0}.calendar-head,#risk-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px}.calendar-head span{text-align:center;font-size:12px;color:var(--muted)}.calendar-day{border:1px solid var(--line);border-radius:6px;padding:5px;min-height:55px;overflow-wrap:anywhere}.calendar-day small{display:block;font-size:11px}.calendar-day.gain{background:#14594c;color:#d1fae5}.calendar-day.loss{background:#842c40;color:#ffe4e6}.journal-note{white-space:pre-wrap;overflow-wrap:anywhere}.journal-note p{margin:6px 0}textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;width:100%}#journal-list{max-height:450px;overflow:auto}
 
 #opt-chart{height:300px}#opt-legs .rule-row{align-items:end}#opt-legs label{min-width:110px}#opt-legs input{width:135px}
+
+#rp-chart{height:300px}#rp-progress-bar{width:100%;accent-color:var(--accent)}#rp-history{max-height:230px;overflow:auto}
