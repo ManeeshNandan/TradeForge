@@ -51,6 +51,9 @@ jobs:
           base=https://maneeshnandan.github.io/TradeForge
           curl --retry 3 --fail --silent --show-error "$base/" -o /tmp/tradeforge.html
           grep -q 'TradeForge' /tmp/tradeforge.html
+          grep -q 'id="replay-panel"' /tmp/tradeforge.html
           for asset in app.js style.css strategy.mjs scanner.mjs options.mjs risk.mjs replay.mjs paper-core.mjs strategy-core.mjs scanner-core.mjs risk-core.mjs options-core.mjs replay-core.mjs backtest-core.mjs; do
-            curl --retry 3 --fail --silent --show-error "$base/$asset" -o /dev/null
+            curl --retry 3 --fail --silent --show-error "$base/$asset" -o /tmp/tradeforge-asset
+            test -s /tmp/tradeforge-asset
+            if grep -qiE '^\s*<!doctype html|^\s*<html' /tmp/tradeforge-asset; then echo "Unexpected HTML for $asset"; exit 1; fi
           done
