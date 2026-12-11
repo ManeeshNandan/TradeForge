@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {emptyAccount,submit,tick,cancel,protect,metrics,csv} from './paper-core.mjs';
+const order={symbol:'BTCUSDT',side:'BUY',type:'market',qty:1,fee:1};
+test('fees and realized P/L reconcile',()=>{const a=emptyAccount();submit(a,order,100,1);submit(a,{...order,side:'SELL'},120,2);assert.ok(Math.abs(a.cash-10017.8)<1e-8);assert.ok(Math.abs(a.realized-17.8)<1e-8);assert.equal(metrics(a).unrealized,0)});
+test('limit and stop directions',()=>{const a=emptyAccount();submit(a,{...order,type:'limit',target:90},100,1);tick(a,'BTCUSDT',95,2);assert.equal(a.history.length,0);tick(a,'BTCUSDT',89,3);assert.equal(a.history.length,1);submit(a,{...order,type:'stop',target:110},100,4);tick(a,'BTCUSDT',111,5);assert.equal(a.history.length,2)});
+test('protection closes position',()=>{const a=emptyAccount();submit(a,order,100,1);protect(a,'BTCUSDT',90,110,1);tick(a,'BTCUSDT',89,2);assert.equal(a.positions.BTCUSDT,undefined)});
+test('cancel and account isolation',()=>{const a=emptyAccount(),b=emptyAccount();const o=submit(a,{...order,type:'limit',target:90},100,1);assert.ok(cancel(a,o.id));tick(a,'BTCUSDT',80,2);assert.equal(a.history.length,0);assert.equal(b.cash,10000)});
+test('reject insufficient cash and invalid quantity',()=>{const a=emptyAccount();assert.throws(()=>submit(a,{...order,qty:1000},100,1));assert.throws(()=>submit(a,{...order,qty:-1},100,1));assert.equal(a.cash,10000)});
+test('CSV export includes fill',()=>{const a=emptyAccount();submit(a,order,100,1);assert.match(csv(a),/BTCUSDT,BUY,market,1,100,1,0/)});
