@@ -2,7 +2,7 @@
 
 **Research. Analyse. Simulate.**
 
-Browser-based open-source trading workstation — v0.2 development preview.
+Browser-based open-source trading workstation — v0.3 development preview.
 
 [Open dashboard](https://maneeshnandan.github.io/TradeForge/) (requires Pages deployment).
 
@@ -15,13 +15,17 @@ Browser-based open-source trading workstation — v0.2 development preview.
 - Virtual 10,000 USDT long-only paper account, local positions and history.
 - Historical CSV charts, mobile layout and light/dark themes.
 
+- Ten-market scanner with 24h price-change snapshots, RSI 14, EMA 9/21 crossovers, relative volume and 20-candle breakouts.
+- Heatmap, gainers/losers sorting, filters and local one-shot price alerts.
+- Optional 60-second refresh while the tab is visible; hourly indicators use closed candles.
+
 ## Run
 Enable Pages from main /(root), or run `python3 -m http.server 8080` locally.
 
 CSV header: `timestamp,open,high,low,close,volume`. Use increasing unique Unix milliseconds. CSV is chart-only.
 
 ## Limitations
-No real orders. Demo data is synthetic. Live access depends on provider terms, region and browser networking. Watchlist shortcuts select markets; simultaneous live quotes are not implemented. Chart zoom changes visible candle count. Inactive positions use last observed marks. No fees, spread or slippage. Browser and live-feed execution tests pending. Full GPL-3.0-or-later license documentation pending.
+No real orders. Demo data is synthetic. Live access depends on provider terms, region and browser networking. Watchlist shortcuts select markets; scanner quotes are REST snapshots, not simultaneous WebSocket streams. Chart zoom changes visible candle count. Inactive positions use last observed marks. No fees, spread or slippage. Alerts are in-app only, evaluated on snapshots while the page is open; no background notifications. Partial market responses are explicitly counted. Synthetic scanner snapshots are separate from demo chart data. Browser and live-feed execution tests pending. Full GPL-3.0-or-later license documentation pending.
 
 ## Roadmap
-Market screener, heatmap, backtesting, realistic paper execution, risk analytics and private broker adapters.
+Visual strategy builder, backtesting, realistic paper execution, risk analytics and private broker adapters.
