@@ -2,7 +2,7 @@
 
 **Research. Analyse. Simulate.**
 
-Browser-based open-source trading workstation — v0.5 development preview.
+Browser-based open-source trading workstation — v0.6 development preview.
 
 [Open dashboard](https://maneeshnandan.github.io/TradeForge/) (requires Pages deployment).
 
@@ -12,7 +12,7 @@ Browser-based open-source trading workstation — v0.5 development preview.
 - Five intervals, adjustable visible candle count, crosshair, OHLCV inspection and volume.
 - EMA 20, Bollinger bands, RSI 14 and MACD.
 - Bounded exponential reconnect, request timeout and stale-feed detection.
-- Virtual 10,000 USDT long-only paper account, local positions and history.
+- Separate 10,000 USDT demo and live-data paper accounts; market, limit and stop orders, cancellation, position protection, fees, realized/unrealized P/L, allocation, equity history and CSV export.
 - Historical CSV charts, mobile layout and light/dark themes.
 
 - Ten-market scanner with 24h price-change snapshots, RSI 14, EMA 9/21 crossovers, relative volume and 20-candle breakouts.
@@ -29,7 +29,7 @@ Enable Pages from main /(root), or run `python3 -m http.server 8080` locally.
 CSV header: `timestamp,open,high,low,close,volume`. Use increasing unique Unix milliseconds. CSV is chart-only.
 
 ## Limitations
-No real orders. Demo data is synthetic. Live access depends on provider terms, region and browser networking. Watchlist shortcuts select markets; scanner quotes are REST snapshots, not simultaneous WebSocket streams. Chart zoom changes visible candle count. Inactive positions use last observed marks. No fees, spread or slippage. Alerts are in-app only, evaluated on snapshots while the page is open; no background notifications. Partial market responses are explicitly counted. Synthetic scanner snapshots are separate from demo chart data. Browser and live-feed execution tests pending. Strategy previews count condition matches; backtests simulate trades separately. Backtests use the available chart history, one long position, conservative stop-first intrabar assumptions, final liquidation and close-based drawdown. Sharpe assumes regular 365-day market intervals and zero risk-free rate. No liquidity or partial fills are modeled. Synthetic data is not evidence of profitability. Full GPL-3.0-or-later license documentation pending.
+No real orders. Demo data is synthetic. Live access depends on provider terms, region and browser networking. Watchlist shortcuts select markets; scanner quotes are REST snapshots, not simultaneous WebSocket streams. Chart zoom changes visible candle count. Inactive positions use last observed marks. Paper fills include configurable fees but no spread or slippage. Pending orders do not reserve funds and may be rejected at trigger time. Only observed quotes for the selected market are processed while the page is open. Old v0.5 accounts are retained under their original browser storage key but not migrated to the new account schema. Alerts are in-app only, evaluated on snapshots while the page is open; no background notifications. Partial market responses are explicitly counted. Synthetic scanner snapshots are separate from demo chart data. Browser and live-feed execution tests pending. Strategy previews count condition matches; backtests simulate trades separately. Backtests use the available chart history, one long position, conservative stop-first intrabar assumptions, final liquidation and close-based drawdown. Sharpe assumes regular 365-day market intervals and zero risk-free rate. No liquidity or partial fills are modeled. Synthetic data is not evidence of profitability. Full GPL-3.0-or-later license documentation pending.
 
 ## Roadmap
-Realistic paper execution, risk analytics and private broker adapters.
+Risk analytics, trading journal and private broker adapters.
