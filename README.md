@@ -2,7 +2,7 @@
 
 **Research. Analyse. Simulate.**
 
-Browser-based open-source trading workstation — v0.4 development preview.
+Browser-based open-source trading workstation — v0.5 development preview.
 
 [Open dashboard](https://maneeshnandan.github.io/TradeForge/) (requires Pages deployment).
 
@@ -21,13 +21,15 @@ Browser-based open-source trading workstation — v0.4 development preview.
 
 - No-code entry and exit conditions (AND/OR), indicator and numeric comparisons, crossovers, three presets, local strategy library, JSON import/export and closed-candle match previews.
 
+- Historical long-only backtesting of current closed chart candles with next-open signal fills, configurable fees/slippage/allocation, stop-loss/take-profit, equity and drawdown, buy-and-hold benchmark, performance metrics and JSON export.
+
 ## Run
 Enable Pages from main /(root), or run `python3 -m http.server 8080` locally.
 
 CSV header: `timestamp,open,high,low,close,volume`. Use increasing unique Unix milliseconds. CSV is chart-only.
 
 ## Limitations
-No real orders. Demo data is synthetic. Live access depends on provider terms, region and browser networking. Watchlist shortcuts select markets; scanner quotes are REST snapshots, not simultaneous WebSocket streams. Chart zoom changes visible candle count. Inactive positions use last observed marks. No fees, spread or slippage. Alerts are in-app only, evaluated on snapshots while the page is open; no background notifications. Partial market responses are explicitly counted. Synthetic scanner snapshots are separate from demo chart data. Browser and live-feed execution tests pending. Strategy previews count condition matches, not executed trades or returns. Full GPL-3.0-or-later license documentation pending.
+No real orders. Demo data is synthetic. Live access depends on provider terms, region and browser networking. Watchlist shortcuts select markets; scanner quotes are REST snapshots, not simultaneous WebSocket streams. Chart zoom changes visible candle count. Inactive positions use last observed marks. No fees, spread or slippage. Alerts are in-app only, evaluated on snapshots while the page is open; no background notifications. Partial market responses are explicitly counted. Synthetic scanner snapshots are separate from demo chart data. Browser and live-feed execution tests pending. Strategy previews count condition matches; backtests simulate trades separately. Backtests use the available chart history, one long position, conservative stop-first intrabar assumptions, final liquidation and close-based drawdown. Sharpe assumes regular 365-day market intervals and zero risk-free rate. No liquidity or partial fills are modeled. Synthetic data is not evidence of profitability. Full GPL-3.0-or-later license documentation pending.
 
 ## Roadmap
-Backtesting, realistic paper execution, risk analytics and private broker adapters.
+Realistic paper execution, risk analytics and private broker adapters.
