@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {price,implied,payoff,analyze} from './options-core.mjs';
+const a={spot:100,strike:100,years:1,rate:.05,vol:.2,type:'call'};
+test('Black-Scholes reference call and put parity',()=>{const c=price(a),p=price({...a,type:'put'});assert.ok(Math.abs(c.price-10.4506)<.001);assert.ok(Math.abs(c.price-p.price-(100-100*Math.exp(-.05)))<.001)});
+test('implied volatility round trip',()=>assert.ok(Math.abs(implied(a,price(a).price)-.2)<1e-6));
+test('expiry intrinsic and invalid IV bounds',()=>{assert.equal(price({...a,spot:120,years:0}).price,20);assert.throws(()=>implied(a,101))});
+test('long call unlimited profit and finite loss',()=>{const l=[{type:'call',strike:100,premium:5,qty:1}],r=analyze(l);assert.equal(r.maxProfit,Infinity);assert.equal(r.maxLoss,5);assert.deepEqual(r.breakevens,[105]);assert.equal(payoff(l,120),15)});
+test('bull call spread bounded payoff',()=>{const r=analyze([{type:'call',strike:100,premium:5,qty:1},{type:'call',strike:110,premium:2,qty:-1}]);assert.equal(r.maxProfit,7);assert.equal(r.maxLoss,3);assert.deepEqual(r.breakevens,[103])});
+test('short call unlimited loss',()=>assert.equal(analyze([{type:'call',strike:100,premium:5,qty:-1}]).maxLoss,Infinity));
