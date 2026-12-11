@@ -2,7 +2,7 @@
 
 **Research. Analyse. Simulate.**
 
-Browser-based open-source trading workstation — v1.0.0 RC1 — release candidate.
+Browser-based open-source trading workstation — v1.0.0 RC2 — release candidate.
 
 [Open dashboard](https://maneeshnandan.github.io/TradeForge/) (requires Pages deployment).
 
@@ -31,6 +31,8 @@ Browser-based open-source trading workstation — v1.0.0 RC1 — release candida
 - Historical candle replay with speed controls, isolated virtual account, next-open queued orders, template signal preview, rule-based indicator interpretation and session JSON export.
 
 ## Release candidate
+
+RC2 pins CI runners to Ubuntu 24.04 to address the RC1 Playwright installation failure on Ubuntu 26.04. RC1 unit checks passed; browser execution was blocked by runner compatibility.
 
 Sticky workspace navigation, keyboard skip link, restrictive CSP, stricter CSV and exchange candle validation, confirmed closed-candle eligibility and 5,000-candle CSV history. The release candidate is not a stable release until qualification is complete.
 
