@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validate,series,ruleMatches,evaluate,presets} from './strategy-core.mjs';
+const bars=Array.from({length:50},(_,i)=>({t:i,c:100+i,v:100}));
+test('presets validate',()=>Object.values(presets).forEach(s=>assert.ok(validate(s))));
+test('invalid operator rejected',()=>assert.equal(validate({...presets.trend,entry:[{left:'close',op:'eval',right:1}]}),false));
+test('warmup and rising RSI',()=>{const a=series(bars);assert.equal(a[13].rsi14,null);assert.equal(a[14].rsi14,100);assert.equal(a[19].ema21,null);assert.equal(a[20].volumeRatio,1)});
+test('crossovers require previous values',()=>{const r={left:'close',op:'crossUp',right:10};assert.ok(ruleMatches(r,{close:11},{close:10}));assert.ok(!ruleMatches(r,{close:11},{close:11}));assert.ok(!ruleMatches(r,{close:11},null))});
+test('future candles cannot change historical signals',()=>assert.deepEqual(evaluate(presets.trend,bars).slice(0,30),evaluate(presets.trend,bars.slice(0,30))));
+test('all versus any',()=>{const s={...presets.trend,entry:[{left:'close',op:'gt',right:0},{left:'close',op:'lt',right:0}]};assert.equal(evaluate(s,bars)[0].entry,false);assert.equal(evaluate({...s,entryMode:'any'},bars)[0].entry,true)});
