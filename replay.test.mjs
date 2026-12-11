@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createReplay,interpret} from './replay-core.mjs';
+import {presets} from './strategy-core.mjs';
+const bars=Array.from({length:40},(_,i)=>({t:1700000000000+i*60000,o:100+i,h:102+i,l:99+i,c:101+i,v:100}));
+test('replay hides future candles',()=>{const r=createReplay(bars,10);assert.equal(r.visible.length,10);assert.equal(r.visible.at(-1).t,bars[9].t);r.step();assert.equal(r.visible.length,11)});
+test('queued orders execute next open and mark close',()=>{const r=createReplay(bars,10);r.queue('BUY',1,0);assert.equal(r.account.history.length,0);r.step();assert.equal(r.account.history[0].price,bars[10].o);assert.equal(r.account.positions.REPLAY.mark,bars[10].c)});
+test('cancel and independent sessions',()=>{const a=createReplay(bars,10),b=createReplay(bars,10);a.queue('BUY',1,0);a.cancel();a.step();assert.equal(a.account.history.length,0);assert.equal(b.progress.shown,10)});
+test('reject invalid history and finished orders',()=>{assert.throws(()=>createReplay([bars[0],bars[0]]));const r=createReplay(bars.slice(0,2));r.step();assert.throws(()=>r.queue('BUY',1,0))});
+test('analytics use revealed history only',()=>{const r=createReplay(bars,15);assert.deepEqual(interpret(r.visible),interpret(bars.slice(0,15)));assert.equal(r.signal(presets.trend).t,bars[14].t)});
+test('insufficient history and rising trend',()=>{assert.equal(interpret([]).trend,'No data');assert.equal(interpret(bars).trend,'Upward EMA alignment')});
